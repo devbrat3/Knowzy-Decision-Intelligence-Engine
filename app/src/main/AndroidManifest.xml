@@ -5,11 +5,9 @@
     <!-- 🌐 Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- 🔧 Dev: allow HTTP (remove in production) -->
-
     <application
-        
         android:allowBackup="true"
+        android:hardwareAccelerated="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
@@ -20,14 +18,14 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.Knowzy_domain_based">
 
-        <!-- 🔹 SPLASH (ENTRY POINT) -->
+        <!-- 🔥 SPLASH (ENTRY POINT) -->
         <activity
             android:name=".ui.splash.SplashActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden"
-            android:theme="@style/Theme.Knowzy_domain_based">
+            android:theme="@style/Theme.Knowzy.Splash">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -55,11 +53,13 @@
             android:exported="false"
             android:screenOrientation="portrait" />
 
-        <!-- ⚠️ LEGACY -->
+        <!-- ❌ REMOVE THIS if not used -->
+        <!--
         <activity
             android:name=".home.DashboardActivity"
             android:exported="false"
             tools:ignore="MissingClass" />
+        -->
 
     </application>
 

@@ -1,9 +1,26 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- 🔹 Base Theme -->
     <style name="Base.Theme.Knowzy_domain_based" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
     </style>
 
+    <!-- 🔹 App Theme -->
     <style name="Theme.Knowzy_domain_based" parent="Base.Theme.Knowzy_domain_based" />
+
+    <!-- 🔥 SPLASH THEME (CRITICAL) -->
+    <style name="Theme.Knowzy.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Removes white flash -->
+        <item name="android:windowBackground">#020F1C</item>
+
+        <!-- Fullscreen splash -->
+        <item name="android:windowFullscreen">true</item>
+
+        <!-- Optional smoother transition -->
+        <item name="android:windowDisablePreview">true</item>
+
+    </style>
+
 </resources>

@@ -1,7 +1,24 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- 🔹 Base Dark Theme -->
     <style name="Base.Theme.Knowzy_domain_based" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+        <!-- Dark system bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+
     </style>
+
+    <!-- 🔹 App Theme -->
+    <style name="Theme.Knowzy_domain_based" parent="Base.Theme.Knowzy_domain_based" />
+
+    <!-- 🔥 Splash Theme (REQUIRED here too) -->
+    <style name="Theme.Knowzy.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="android:windowBackground">#020F1C</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowDisablePreview">true</item>
+
+    </style>
+
 </resources>
