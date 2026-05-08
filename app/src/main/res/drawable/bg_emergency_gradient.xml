@@ -1,18 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 🔥 Multi-layer feel gradient -->
+    <!-- 🔥 Gradient -->
     <gradient
-        android:startColor="#FF5F6D"
-        android:centerColor="#FF3B3B"
-        android:endColor="#C62828"
+        android:startColor="#FF6B6B"
+        android:centerColor="#EF4444"
+        android:endColor="#B91C1C"
         android:angle="135"/>
 
-    <!-- Rounded for modern cards -->
-    <corners android:radius="20dp"/>
+    <!-- 🔹 Corners (balanced for both cards & badges) -->
+    <corners android:radius="16dp"/>
 
-    <!-- Subtle border for glass effect -->
+    <!-- 🔹 Soft border for depth -->
     <stroke
         android:width="1dp"
-        android:color="#40FFFFFF"/>
+        android:color="#33FFFFFF"/>
 
 </shape>

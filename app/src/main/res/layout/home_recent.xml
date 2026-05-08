@@ -4,34 +4,83 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginTop="16dp">
+    android:layout_marginTop="20dp"
+    android:layout_marginBottom="16dp">
 
-    <!-- 🔹 Section Title -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Recent Cases"
-        android:textColor="#FFFFFF"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="10dp"/>
-
-    <!-- 🔹 Empty State -->
-    <TextView
-        android:id="@+id/tvEmpty"
+    <!-- 🔹 HEADER -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="No recent cases yet"
-        android:textColor="#94A3B8"
-        android:textSize="14sp"
-        android:visibility="gone"
-        android:padding="8dp"/>
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="12dp">
 
-    <!-- 🔹 RecyclerView -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Recent Cases"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvViewAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="View all"
+            android:textColor="#818CF8"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"/>
+    </LinearLayout>
+
+    <!-- 🔹 EMPTY STATE -->
+    <LinearLayout
+        android:id="@+id/layoutEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="120dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="20dp"
+        android:background="@drawable/bg_glass_card"
+        android:elevation="4dp"
+        android:visibility="gone">
+
+        <!-- ICON -->
+        <TextView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:gravity="center"
+            android:text="📂"
+            android:textSize="20sp"
+            android:background="@drawable/bg_icon_circle"
+            android:textColor="#FFFFFF"
+            android:contentDescription="Empty state icon"/>
+
+        <!-- TEXT -->
+        <TextView
+            android:id="@+id/tvEmpty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No recent cases yet"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:layout_marginTop="10dp"/>
+    </LinearLayout>
+
+    <!-- 🔹 SPACING -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="10dp"/>
+
+    <!-- 🔹 LIST -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvRecent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:overScrollMode="never"/>
+        android:overScrollMode="never"
+        android:nestedScrollingEnabled="false"/>
 
 </LinearLayout>

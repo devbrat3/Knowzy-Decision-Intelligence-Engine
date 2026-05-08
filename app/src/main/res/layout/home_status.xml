@@ -2,7 +2,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginBottom="20dp">
+    android:layout_marginBottom="24dp">
 
     <!-- 🔹 TITLE -->
     <TextView
@@ -10,9 +10,9 @@
         android:layout_height="wrap_content"
         android:text="System Status"
         android:textStyle="bold"
-        android:textSize="16sp"
+        android:textSize="18sp"
         android:textColor="#FFFFFF"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginBottom="12dp"/>
 
     <!-- 🔹 CARD -->
     <LinearLayout
@@ -20,43 +20,79 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/bg_glass_card"
-        android:padding="16dp">
+        android:padding="18dp"
+        android:elevation="6dp">
 
-        <!-- STATUS -->
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- 🔹 TOP ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Status: Active"
-            android:textColor="#4CAF50"
-            android:textStyle="bold"/>
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
 
-        <!-- CONFIDENCE LABEL -->
-        <TextView
-            android:layout_width="wrap_content"
+            <!-- STATUS DOT -->
+            <View
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/bg_status_active"
+                android:layout_marginEnd="8dp"/>
+
+            <!-- STATUS TEXT -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="System Active"
+                android:textColor="#4CAF50"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <!-- SMALL LABEL -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Live"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+        <!-- 🔹 CONFIDENCE HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Confidence"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="8dp"/>
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp">
 
-        <!-- PROGRESS -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Confidence Level"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp"/>
+
+            <TextView
+                android:id="@+id/tvConfidence"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+        </LinearLayout>
+
+        <!-- 🔹 PROGRESS -->
         <ProgressBar
             android:id="@+id/progressConfidence"
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="8dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             android:max="100"
-            android:progress="0"/>
-
-        <!-- VALUE -->
-        <TextView
-            android:id="@+id/tvConfidence"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0%"
-            android:textColor="#FFFFFF"
-            android:textStyle="bold"
-            android:layout_marginTop="6dp"/>
+            android:progress="0"
+            android:progressDrawable="@drawable/bg_progress_custom"/>
 
     </LinearLayout>
 

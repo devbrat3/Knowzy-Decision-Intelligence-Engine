@@ -6,7 +6,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -24,23 +23,35 @@ import com.example.knowzy_domain_based.ui.emergency.EmergencyActivity;
 import com.example.knowzy_domain_based.ui.home.adapter.RecentAdapter;
 import com.example.knowzy_domain_based.ui.input.InputActivity;
 import com.example.knowzy_domain_based.ui.profile.ProfileActivity;
+import com.example.knowzy_domain_based.ui.result.ResultActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
 
-    private Button btnStart, btnEmergency;
+    private View btnStart, btnEmergency;
+    private View btnKnowRights, btnLegalHelp, btnHelpline, btnNearby;
+
     private ImageView btnMenu, btnNotification, btnProfile;
 
     private RecyclerView rvRecent;
-    private TextView tvConfidence, tvEmpty;
-    private ProgressBar progressConfidence, progressBar;
+    private TextView tvConfidence;
+    private ProgressBar progressConfidence;
+
+    private View layoutEmpty;
+    private ProgressBar progressBar;
 
     private Animation pressAnim, releaseAnim;
 
     private FirebaseAuth mAuth;
+
+    private RecentAdapter adapter;
+    private final List<BaseDecision> decisionList = new ArrayList<>();
+
+    private boolean isNavigating = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +73,11 @@ public class HomeActivity extends AppCompatActivity {
         btnStart = findViewById(R.id.btnStart);
         btnEmergency = findViewById(R.id.btnEmergency);
 
+        btnKnowRights = findViewById(R.id.btnKnowRights);
+        btnLegalHelp = findViewById(R.id.btnLegalHelp);
+        btnHelpline = findViewById(R.id.btnHelpline);
+        btnNearby = findViewById(R.id.btnNearby);
+
         btnMenu = findViewById(R.id.btnMenu);
         btnNotification = findViewById(R.id.btnNotification);
         btnProfile = findViewById(R.id.btnProfile);
@@ -72,7 +88,7 @@ public class HomeActivity extends AppCompatActivity {
         progressConfidence = findViewById(R.id.progressConfidence);
 
         progressBar = findViewById(R.id.progressBar);
-        tvEmpty = findViewById(R.id.tvEmpty);
+        layoutEmpty = findViewById(R.id.layoutEmpty);
     }
 
     private void initAnimations() {
@@ -81,16 +97,23 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void setupRecycler() {
+
         rvRecent.setLayoutManager(new LinearLayoutManager(this));
+
+        adapter = new RecentAdapter(decisionList);
+        rvRecent.setAdapter(adapter);
+
+        adapter.setOnItemClickListener(decision -> navigate(() -> {
+            Intent intent = new Intent(this, ResultActivity.class);
+            intent.putExtra("decision", decision);
+            startActivity(intent);
+        }));
     }
 
     private void loadRecentData() {
 
-        if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
-        if (tvEmpty != null) {
-            tvEmpty.setVisibility(View.GONE);
-            tvEmpty.setText("No recent cases yet");
-        }
+        showLoading(true);
+        showEmpty(false);
 
         DecisionRepository repo = new DecisionRepository();
 
@@ -99,32 +122,26 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onSuccess(List<BaseDecision> decisions) {
 
-                if (progressBar != null) progressBar.setVisibility(View.GONE);
+                showLoading(false);
+
+                decisionList.clear();
 
                 if (decisions == null || decisions.isEmpty()) {
-
-                    if (tvEmpty != null) {
-                        tvEmpty.setVisibility(View.VISIBLE);
-                    }
-
-                    rvRecent.setAdapter(null);
+                    showEmpty(true);
+                    adapter.notifyDataSetChanged();
                     return;
                 }
 
-                if (tvEmpty != null) tvEmpty.setVisibility(View.GONE);
-
-                rvRecent.setAdapter(new RecentAdapter(decisions));
+                decisionList.addAll(decisions);
+                showEmpty(false);
+                adapter.notifyDataSetChanged();
             }
 
             @Override
             public void onFailure(String error) {
 
-                if (progressBar != null) progressBar.setVisibility(View.GONE);
-
-                if (tvEmpty != null) {
-                    tvEmpty.setVisibility(View.VISIBLE);
-                    tvEmpty.setText("Failed to load data");
-                }
+                showLoading(false);
+                showEmpty(true);
 
                 Toast.makeText(HomeActivity.this, error, Toast.LENGTH_SHORT).show();
             }
@@ -135,6 +152,12 @@ public class HomeActivity extends AppCompatActivity {
 
         applyTouchEffect(btnStart, InputActivity.class);
         applyTouchEffect(btnEmergency, EmergencyActivity.class);
+
+        // 🔥 NEW ACTIONS
+        applyTouchEffect(btnKnowRights, InputActivity.class);
+        applyTouchEffect(btnLegalHelp, InputActivity.class);
+        applyTouchEffect(btnHelpline, EmergencyActivity.class);
+        applyTouchEffect(btnNearby, EmergencyActivity.class);
 
         View btnText = findViewById(R.id.btnText);
         if (btnText != null) {
@@ -175,8 +198,9 @@ public class HomeActivity extends AppCompatActivity {
                 case MotionEvent.ACTION_UP:
                     v.startAnimation(releaseAnim);
 
-                    v.postDelayed(() ->
-                            startActivity(new Intent(HomeActivity.this, destination)), 100);
+                    navigate(() -> startActivity(
+                            new Intent(HomeActivity.this, destination)
+                    ));
 
                     return true;
 
@@ -187,6 +211,28 @@ public class HomeActivity extends AppCompatActivity {
 
             return false;
         });
+    }
+
+    // 🔥 CENTRALIZED NAVIGATION CONTROL
+    private void navigate(Runnable action) {
+        if (isNavigating) return;
+
+        isNavigating = true;
+        action.run();
+
+        rvRecent.postDelayed(() -> isNavigating = false, 400);
+    }
+
+    private void showLoading(boolean show) {
+        if (progressBar != null) {
+            progressBar.setVisibility(show ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void showEmpty(boolean show) {
+        if (layoutEmpty != null) {
+            layoutEmpty.setVisibility(show ? View.VISIBLE : View.GONE);
+        }
     }
 
     private void openMenu() {}

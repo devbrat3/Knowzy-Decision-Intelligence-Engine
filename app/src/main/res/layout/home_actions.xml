@@ -1,8 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginBottom="20dp">
+    android:layout_marginBottom="24dp">
 
     <!-- 🔹 TITLE -->
     <TextView
@@ -10,61 +12,212 @@
         android:layout_height="wrap_content"
         android:text="Quick Actions"
         android:textStyle="bold"
-        android:textSize="16sp"
+        android:textSize="18sp"
         android:textColor="#FFFFFF"
-        android:layout_marginBottom="10dp"/>
+        android:layout_marginBottom="14dp"/>
 
-    <!-- 🔹 Row 1 -->
+    <!-- 🔹 ACTION CARD 1 -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <Button
-            android:id="@+id/btnKnowRights"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_weight="1"
-            android:text="Know Rights"
-            android:textColor="#0A2540"
-            android:background="@drawable/bg_button_white"/>
-
-        <Button
-            android:id="@+id/btnLegalHelp"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_weight="1"
-            android:text="Legal Help"
-            android:textColor="#0A2540"
-            android:background="@drawable/bg_button_white"
-            android:layout_marginStart="10dp"/>
-    </LinearLayout>
-
-    <!-- 🔹 Row 2 -->
-    <LinearLayout
+        android:id="@+id/btnKnowRights"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="10dp">
+        android:padding="16dp"
+        android:background="@drawable/bg_glass_card"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:elevation="6dp">
 
-        <Button
-            android:id="@+id/btnHelpline"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_weight="1"
-            android:text="Helpline"
-            android:textColor="#0A2540"
-            android:background="@drawable/bg_button_white"/>
+        <TextView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:gravity="center"
+            android:text="📜"
+            android:textSize="20sp"
+            android:background="@drawable/bg_icon_circle"
+            android:textColor="#FFFFFF"
+            android:contentDescription="Know Rights Icon"/>
 
-        <Button
-            android:id="@+id/btnNearby"
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Nearby"
-            android:textColor="#0A2540"
-            android:background="@drawable/bg_button_white"
-            android:layout_marginStart="10dp"/>
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Know Your Rights"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Understand your legal rights"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 🔹 ACTION CARD 2 -->
+    <LinearLayout
+        android:id="@+id/btnLegalHelp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@drawable/bg_glass_card"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:elevation="6dp">
+
+        <TextView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:gravity="center"
+            android:text="⚖️"
+            android:textSize="20sp"
+            android:background="@drawable/bg_icon_circle"
+            android:textColor="#FFFFFF"
+            android:contentDescription="Legal Help Icon"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Legal Help"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Connect with legal experts"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 🔹 ACTION CARD 3 -->
+    <LinearLayout
+        android:id="@+id/btnHelpline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@drawable/bg_glass_card"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:elevation="6dp">
+
+        <TextView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:gravity="center"
+            android:text="📞"
+            android:textSize="20sp"
+            android:background="@drawable/bg_icon_circle"
+            android:textColor="#FFFFFF"
+            android:contentDescription="Helpline Icon"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Helpline"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Access emergency contacts"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 🔹 ACTION CARD 4 -->
+    <LinearLayout
+        android:id="@+id/btnNearby"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@drawable/bg_glass_card"
+        android:layout_marginBottom="10dp"
+        android:gravity="center_vertical"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:elevation="6dp">
+
+        <TextView
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:gravity="center"
+            android:text="📍"
+            android:textSize="20sp"
+            android:background="@drawable/bg_icon_circle"
+            android:textColor="#FFFFFF"
+            android:contentDescription="Nearby Help Icon"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nearby Help"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="14sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Find nearby police or support"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

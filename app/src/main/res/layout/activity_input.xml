@@ -1,35 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:background="@drawable/bg_main_gradient"
+    android:padding="20dp"
+    android:fillViewport="true">
 
-    <!-- 🔹 Title -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Describe your situation"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- 🔹 Input Box -->
-    <EditText
-        android:id="@+id/etInput"
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:hint="e.g. Police asked me for money"
-        android:gravity="top"
-        android:padding="12dp"
-        android:background="@android:drawable/edit_text"
-        android:layout_marginBottom="20dp"/>
-
-    <!-- 🔹 Analyze Button -->
-    <Button
-        android:id="@+id/btnAnalyze"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Analyze Situation"/>
+        android:orientation="vertical">
 
-</LinearLayout>
+        <!-- 🔹 HEADER -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Describe your situation"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="6dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Provide details so we can analyze accurately"
+            android:textSize="13sp"
+            android:textColor="#AFC6E8"
+            android:layout_marginBottom="18dp"/>
+
+        <!-- 🔹 INPUT CARD -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_card"
+            android:padding="14dp"
+            android:orientation="vertical"
+            android:layout_marginBottom="20dp">
+
+            <EditText
+                android:id="@+id/etInput"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:hint="e.g. Police asked me for money"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#94A3B8"
+                android:gravity="top"
+                android:padding="10dp"
+                android:background="@android:color/transparent"/>
+        </LinearLayout>
+
+        <!-- 🔹 CTA BUTTON -->
+        <Button
+            android:id="@+id/btnAnalyze"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Analyze Situation"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:background="@drawable/bg_button_white"
+            android:textColor="#0A2540"
+            android:elevation="6dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

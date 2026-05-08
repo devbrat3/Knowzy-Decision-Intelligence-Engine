@@ -2,7 +2,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginBottom="20dp">
+    android:layout_marginBottom="24dp">
 
     <!-- 🔹 TITLE -->
     <TextView
@@ -14,68 +14,101 @@
         android:textColor="#FFFFFF"
         android:layout_marginBottom="14dp"/>
 
+    <!-- 🔹 ROW -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <!-- 🔹 VOICE -->
+        <!-- 🔹 VOICE CARD -->
         <LinearLayout
             android:id="@+id/btnVoice"
             android:layout_width="0dp"
-            android:layout_height="130dp"
+            android:layout_height="150dp"
             android:layout_weight="1"
             android:orientation="vertical"
-            android:gravity="center"
+            android:padding="16dp"
             android:background="@drawable/bg_glass_card"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             android:elevation="6dp">
 
+            <!-- ICON -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:gravity="center"
                 android:text="🎤"
-                android:textSize="36sp"/>
+                android:textSize="20sp"
+                android:background="@drawable/bg_icon_circle"
+                android:textColor="#FFFFFF"/>
 
+            <!-- TITLE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Voice"
+                android:text="Voice Input"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
-                android:layout_marginTop="6dp"/>
+                android:textSize="14sp"
+                android:layout_marginTop="10dp"/>
+
+            <!-- DESC -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Speak your situation naturally"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"/>
+
         </LinearLayout>
 
-        <!-- 🔹 TEXT -->
+        <!-- 🔹 TEXT CARD -->
         <LinearLayout
             android:id="@+id/btnText"
             android:layout_width="0dp"
-            android:layout_height="130dp"
+            android:layout_height="150dp"
             android:layout_weight="1"
             android:layout_marginStart="12dp"
             android:orientation="vertical"
-            android:gravity="center"
+            android:padding="16dp"
             android:background="@drawable/bg_glass_card"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             android:elevation="6dp">
 
+            <!-- ICON -->
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:gravity="center"
                 android:text="⌨️"
-                android:textSize="36sp"/>
+                android:textSize="20sp"
+                android:background="@drawable/bg_icon_circle"
+                android:textColor="#FFFFFF"/>
 
+            <!-- TITLE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Text"
+                android:text="Text Input"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
-                android:layout_marginTop="6dp"/>
+                android:textSize="14sp"
+                android:layout_marginTop="10dp"/>
+
+            <!-- DESC -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Type details for precise analysis"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginTop="4dp"/>
+
         </LinearLayout>
 
     </LinearLayout>

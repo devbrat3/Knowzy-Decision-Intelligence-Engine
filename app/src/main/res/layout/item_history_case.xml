@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_glass_card"
+    android:padding="14dp"
+    android:layout_marginBottom="10dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:text="Case Title"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="15sp"/>
+
+    <TextView
+        android:id="@+id/tvDesc"
+        android:text="Short description"
+        android:textColor="#94A3B8"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/tvMeta"
+        android:text="Date • 80%"
+        android:textColor="#4CAF50"
+        android:layout_marginTop="6dp"
+        android:textSize="12sp"/>
+
+</LinearLayout>

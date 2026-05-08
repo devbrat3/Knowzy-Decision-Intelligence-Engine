@@ -3,6 +3,7 @@ package com.example.knowzy_domain_based.ui.processing;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,14 +20,19 @@ public class ProcessingActivity extends AppCompatActivity {
 
     private String input;
 
+    private ProgressBar progressBar;
+    private View btnRetry;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_processing);
 
+        initViews();
+
         input = getIntent().getStringExtra("input");
 
-        if (input == null || input.isEmpty()) {
+        if (input == null || input.trim().isEmpty()) {
             Toast.makeText(this, "Invalid input", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -39,16 +45,29 @@ public class ProcessingActivity extends AppCompatActivity {
         viewModel.analyze(input);
     }
 
+    private void initViews() {
+        progressBar = findViewById(R.id.progressBar);
+        btnRetry = findViewById(R.id.btnRetry);
+    }
+
     private void observeViewModel() {
 
-        // 🔹 Loading
+        // 🔹 Loading State
         viewModel.isLoading().observe(this, isLoading -> {
-            findViewById(R.id.progressBar)
-                    .setVisibility(isLoading ? View.VISIBLE : View.GONE);
+
+            if (progressBar != null) {
+                progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+            }
+
+            if (btnRetry != null && isLoading) {
+                btnRetry.setVisibility(View.GONE);
+            }
         });
 
-        // 🔹 Success
+        // 🔹 Success State
         viewModel.getResult().observe(this, result -> {
+
+            if (result == null) return;
 
             BaseDecision decision = new BaseDecision(
                     input,
@@ -60,8 +79,7 @@ public class ProcessingActivity extends AppCompatActivity {
             );
 
             // 🔥 Save to Firestore
-            DecisionRepository repo = new DecisionRepository();
-            repo.saveDecision(decision);
+            new DecisionRepository().saveDecision(decision);
 
             Intent intent = new Intent(ProcessingActivity.this, ResultActivity.class);
             intent.putExtra("decision", decision);
@@ -70,16 +88,27 @@ public class ProcessingActivity extends AppCompatActivity {
             finish();
         });
 
-        // 🔹 Error
+        // 🔹 Error State
         viewModel.getError().observe(this, error -> {
+
+            if (error == null) return;
+
             Toast.makeText(this, error, Toast.LENGTH_LONG).show();
 
-            findViewById(R.id.btnRetry).setVisibility(View.VISIBLE);
+            if (progressBar != null) {
+                progressBar.setVisibility(View.GONE);
+            }
+
+            if (btnRetry != null) {
+                btnRetry.setVisibility(View.VISIBLE);
+            }
         });
 
-        // 🔹 Retry Button
-        findViewById(R.id.btnRetry).setOnClickListener(v -> {
-            viewModel.analyze(input);
-        });
+        // 🔹 Retry Click
+        if (btnRetry != null) {
+            btnRetry.setOnClickListener(v -> {
+                viewModel.analyze(input);
+            });
+        }
     }
 }
