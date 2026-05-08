@@ -56,6 +56,14 @@
                 android:textStyle="bold"
                 android:padding="8dp"/>
 
+            <!-- 🔹 REFINE BUTTON (ADDED) -->
+            <Button
+                android:id="@+id/btnRefine"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Refine Result"
+                android:layout_marginTop="16dp"/>
+
             <!-- 🔹 ERROR STATE -->
             <TextView
                 android:id="@+id/tvError"

@@ -7,6 +7,7 @@
     android:orientation="vertical"
     android:elevation="10dp">
 
+    <!-- 🔹 TITLE -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -15,6 +16,7 @@
         android:textSize="20sp"
         android:textStyle="bold"/>
 
+    <!-- 🔹 SUBTITLE -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -23,6 +25,7 @@
         android:layout_marginTop="6dp"
         android:layout_marginBottom="16dp"/>
 
+    <!-- 🔹 PRIMARY CTA -->
     <Button
         android:id="@+id/btnStart"
         android:layout_width="match_parent"
@@ -31,4 +34,5 @@
         android:textStyle="bold"
         android:background="@drawable/bg_button_white"
         android:textColor="#0A2540"/>
+
 </LinearLayout>

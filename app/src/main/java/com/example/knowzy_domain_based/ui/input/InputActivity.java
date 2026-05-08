@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -29,8 +28,9 @@ public class InputActivity extends AppCompatActivity {
 
             String input = etInput.getText().toString().trim();
 
-            if (TextUtils.isEmpty(input)) {
-                etInput.setError("Enter your situation");
+            // 🔥 Improved validation
+            if (TextUtils.isEmpty(input) || input.length() < 10) {
+                etInput.setError("Enter more details (min 10 characters)");
                 return;
             }
 

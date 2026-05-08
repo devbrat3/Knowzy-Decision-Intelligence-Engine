@@ -1,5 +1,6 @@
 package com.example.knowzy_domain_based.ui.home.adapter;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,15 +10,16 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.knowzy_domain_based.R;
-import com.example.knowzy_domain_based.ui.home.model.RecentCase;
+import com.example.knowzy_domain_based.data.model.BaseDecision;
+import com.example.knowzy_domain_based.ui.result.ResultActivity;
 
 import java.util.List;
 
 public class RecentAdapter extends RecyclerView.Adapter<RecentAdapter.ViewHolder> {
 
-    private final List<RecentCase> caseList;
+    private final List<BaseDecision> caseList;
 
-    public RecentAdapter(List<RecentCase> caseList) {
+    public RecentAdapter(List<BaseDecision> caseList) {
         this.caseList = caseList;
     }
 
@@ -34,15 +36,16 @@ public class RecentAdapter extends RecyclerView.Adapter<RecentAdapter.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
 
-        RecentCase item = caseList.get(position);
+        BaseDecision item = caseList.get(position);
 
-        holder.tvTitle.setText(item.getTitle());
-        holder.tvStatus.setText(item.getStatus());
-        holder.tvTime.setText(item.getTime());
+        holder.tvTitle.setText(item.getSituation());
+        holder.tvStatus.setText("Risk: " + item.getRisk());
+        holder.tvTime.setText(formatTime(item.getTimestamp()));
 
-        // 🔥 Optional click (future: open result screen)
         holder.itemView.setOnClickListener(v -> {
-            // TODO: Open Result Screen
+            Intent intent = new Intent(v.getContext(), ResultActivity.class);
+            intent.putExtra("decision", item);
+            v.getContext().startActivity(intent);
         });
     }
 
@@ -62,5 +65,18 @@ public class RecentAdapter extends RecyclerView.Adapter<RecentAdapter.ViewHolder
             tvStatus = itemView.findViewById(R.id.tvStatus);
             tvTime = itemView.findViewById(R.id.tvTime);
         }
+    }
+
+    private String formatTime(long time) {
+        long diff = System.currentTimeMillis() - time;
+
+        long minutes = diff / (1000 * 60);
+        if (minutes < 60) return minutes + "m ago";
+
+        long hours = minutes / 60;
+        if (hours < 24) return hours + "h ago";
+
+        long days = hours / 24;
+        return days + "d ago";
     }
 }

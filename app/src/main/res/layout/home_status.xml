@@ -4,15 +4,17 @@
     android:orientation="vertical"
     android:layout_marginBottom="20dp">
 
+    <!-- 🔹 TITLE -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="System Status"
         android:textStyle="bold"
         android:textSize="16sp"
-        android:textColor="#0A2540"
+        android:textColor="#FFFFFF"
         android:layout_marginBottom="10dp"/>
 
+    <!-- 🔹 CARD -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,6 +22,7 @@
         android:background="@drawable/bg_glass_card"
         android:padding="16dp">
 
+        <!-- STATUS -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -27,12 +30,15 @@
             android:textColor="#4CAF50"
             android:textStyle="bold"/>
 
+        <!-- CONFIDENCE LABEL -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Confidence"
+            android:textColor="#FFFFFF"
             android:layout_marginTop="8dp"/>
 
+        <!-- PROGRESS -->
         <ProgressBar
             android:id="@+id/progressConfidence"
             style="?android:attr/progressBarStyleHorizontal"
@@ -42,11 +48,13 @@
             android:max="100"
             android:progress="0"/>
 
+        <!-- VALUE -->
         <TextView
             android:id="@+id/tvConfidence"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0%"
+            android:textColor="#FFFFFF"
             android:textStyle="bold"
             android:layout_marginTop="6dp"/>
 

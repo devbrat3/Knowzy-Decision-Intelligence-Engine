@@ -7,7 +7,7 @@
     android:orientation="vertical"
     android:elevation="8dp">
 
-    <!-- TITLE ROW -->
+    <!-- 🔹 TITLE ROW -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -30,7 +30,7 @@
             android:textStyle="bold"/>
     </LinearLayout>
 
-    <!-- DESCRIPTION -->
+    <!-- 🔹 DESCRIPTION -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -40,7 +40,7 @@
         android:layout_marginTop="6dp"
         android:layout_marginBottom="14dp"/>
 
-    <!-- BUTTON -->
+    <!-- 🔹 BUTTON -->
     <Button
         android:id="@+id/btnEmergency"
         android:layout_width="match_parent"
@@ -50,4 +50,5 @@
         android:textAllCaps="true"
         android:background="@drawable/bg_button_white"
         android:textColor="#B71C1C"/>
+
 </LinearLayout>

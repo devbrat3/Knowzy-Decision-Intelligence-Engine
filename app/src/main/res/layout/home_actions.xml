@@ -4,16 +4,17 @@
     android:orientation="vertical"
     android:layout_marginBottom="20dp">
 
+    <!-- 🔹 TITLE -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Quick Actions"
         android:textStyle="bold"
         android:textSize="16sp"
-        android:textColor="#0A2540"
+        android:textColor="#FFFFFF"
         android:layout_marginBottom="10dp"/>
 
-    <!-- Row 1 -->
+    <!-- 🔹 Row 1 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,7 +25,9 @@
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_weight="1"
-            android:text="Know Rights"/>
+            android:text="Know Rights"
+            android:textColor="#0A2540"
+            android:background="@drawable/bg_button_white"/>
 
         <Button
             android:id="@+id/btnLegalHelp"
@@ -32,10 +35,12 @@
             android:layout_height="60dp"
             android:layout_weight="1"
             android:text="Legal Help"
+            android:textColor="#0A2540"
+            android:background="@drawable/bg_button_white"
             android:layout_marginStart="10dp"/>
     </LinearLayout>
 
-    <!-- Row 2 -->
+    <!-- 🔹 Row 2 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,7 +52,9 @@
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:layout_weight="1"
-            android:text="Helpline"/>
+            android:text="Helpline"
+            android:textColor="#0A2540"
+            android:background="@drawable/bg_button_white"/>
 
         <Button
             android:id="@+id/btnNearby"
@@ -55,6 +62,8 @@
             android:layout_height="60dp"
             android:layout_weight="1"
             android:text="Nearby"
+            android:textColor="#0A2540"
+            android:background="@drawable/bg_button_white"
             android:layout_marginStart="10dp"/>
     </LinearLayout>
 

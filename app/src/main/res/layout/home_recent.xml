@@ -1,22 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginBottom="20dp">
+    android:layout_marginTop="16dp">
 
+    <!-- 🔹 Section Title -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Recent Cases"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
         android:textStyle="bold"
-        android:textSize="16sp"
-        android:textColor="#0A2540"
         android:layout_marginBottom="10dp"/>
 
+    <!-- 🔹 Empty State -->
+    <TextView
+        android:id="@+id/tvEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No recent cases yet"
+        android:textColor="#94A3B8"
+        android:textSize="14sp"
+        android:visibility="gone"
+        android:padding="8dp"/>
+
+    <!-- 🔹 RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvRecent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:nestedScrollingEnabled="false"
         android:overScrollMode="never"/>
+
 </LinearLayout>

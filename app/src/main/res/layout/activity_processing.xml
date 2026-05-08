@@ -12,18 +12,28 @@
         android:id="@+id/tvProcessingStatus"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Initializing..."
+        android:text="Processing..."
         android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"
         android:layout_marginBottom="24dp"/>
 
+    <!-- 🔹 FIXED ID -->
     <ProgressBar
-        android:id="@+id/progressProcessing"
+        android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="220dp"
         android:layout_height="8dp"
         android:max="100"
         android:progress="10"/>
+
+    <!-- 🔹 ADD RETRY BUTTON -->
+    <Button
+        android:id="@+id/btnRetry"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Retry"
+        android:visibility="gone"
+        android:layout_marginTop="20dp"/>
 
 </LinearLayout>

@@ -10,22 +10,23 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.knowzy_domain_based.R;
+import com.example.knowzy_domain_based.data.model.BaseDecision;
+import com.example.knowzy_domain_based.data.repository.DecisionRepository;
 import com.example.knowzy_domain_based.ui.auth.LoginActivity;
 import com.example.knowzy_domain_based.ui.emergency.EmergencyActivity;
 import com.example.knowzy_domain_based.ui.home.adapter.RecentAdapter;
-import com.example.knowzy_domain_based.ui.home.model.RecentCase;
 import com.example.knowzy_domain_based.ui.input.InputActivity;
 import com.example.knowzy_domain_based.ui.profile.ProfileActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
@@ -34,8 +35,8 @@ public class HomeActivity extends AppCompatActivity {
     private ImageView btnMenu, btnNotification, btnProfile;
 
     private RecyclerView rvRecent;
-    private TextView tvConfidence;
-    private ProgressBar progressConfidence;
+    private TextView tvConfidence, tvEmpty;
+    private ProgressBar progressConfidence, progressBar;
 
     private Animation pressAnim, releaseAnim;
 
@@ -53,9 +54,11 @@ public class HomeActivity extends AppCompatActivity {
         setupRecycler();
         setupClickListeners();
         setupDummyStatus();
+        loadRecentData();
     }
 
     private void initViews() {
+
         btnStart = findViewById(R.id.btnStart);
         btnEmergency = findViewById(R.id.btnEmergency);
 
@@ -67,6 +70,9 @@ public class HomeActivity extends AppCompatActivity {
 
         tvConfidence = findViewById(R.id.tvConfidence);
         progressConfidence = findViewById(R.id.progressConfidence);
+
+        progressBar = findViewById(R.id.progressBar);
+        tvEmpty = findViewById(R.id.tvEmpty);
     }
 
     private void initAnimations() {
@@ -75,18 +81,54 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void setupRecycler() {
-
         rvRecent.setLayoutManager(new LinearLayoutManager(this));
+    }
 
-        List<RecentCase> list = new ArrayList<>();
+    private void loadRecentData() {
 
-        list.add(new RecentCase("Harassment Case", "Completed • 92%", "2h ago"));
-        list.add(new RecentCase("Traffic Issue", "In Progress • 60%", "5h ago"));
-        list.add(new RecentCase("Property Dispute", "Completed • 88%", "1d ago"));
-        list.add(new RecentCase("Online Fraud", "Pending", "2d ago"));
+        if (progressBar != null) progressBar.setVisibility(View.VISIBLE);
+        if (tvEmpty != null) {
+            tvEmpty.setVisibility(View.GONE);
+            tvEmpty.setText("No recent cases yet");
+        }
 
-        RecentAdapter adapter = new RecentAdapter(list);
-        rvRecent.setAdapter(adapter);
+        DecisionRepository repo = new DecisionRepository();
+
+        repo.getDecisions(new DecisionRepository.OnResultListener() {
+
+            @Override
+            public void onSuccess(List<BaseDecision> decisions) {
+
+                if (progressBar != null) progressBar.setVisibility(View.GONE);
+
+                if (decisions == null || decisions.isEmpty()) {
+
+                    if (tvEmpty != null) {
+                        tvEmpty.setVisibility(View.VISIBLE);
+                    }
+
+                    rvRecent.setAdapter(null);
+                    return;
+                }
+
+                if (tvEmpty != null) tvEmpty.setVisibility(View.GONE);
+
+                rvRecent.setAdapter(new RecentAdapter(decisions));
+            }
+
+            @Override
+            public void onFailure(String error) {
+
+                if (progressBar != null) progressBar.setVisibility(View.GONE);
+
+                if (tvEmpty != null) {
+                    tvEmpty.setVisibility(View.VISIBLE);
+                    tvEmpty.setText("Failed to load data");
+                }
+
+                Toast.makeText(HomeActivity.this, error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void setupClickListeners() {
@@ -94,30 +136,33 @@ public class HomeActivity extends AppCompatActivity {
         applyTouchEffect(btnStart, InputActivity.class);
         applyTouchEffect(btnEmergency, EmergencyActivity.class);
 
-        findViewById(R.id.btnVoice).setOnClickListener(v -> {
-            // TODO: Voice Input
-        });
+        View btnText = findViewById(R.id.btnText);
+        if (btnText != null) {
+            btnText.setOnClickListener(v ->
+                    startActivity(new Intent(this, InputActivity.class)));
+        }
 
-        findViewById(R.id.btnText).setOnClickListener(v ->
-                startActivity(new Intent(this, InputActivity.class)));
-
-        findViewById(R.id.btnKnowRights).setOnClickListener(v -> {});
-        findViewById(R.id.btnLegalHelp).setOnClickListener(v -> {});
-        findViewById(R.id.btnHelpline).setOnClickListener(v -> {});
-        findViewById(R.id.btnNearby).setOnClickListener(v -> {});
-
-        btnMenu.setOnClickListener(v -> openMenu());
-        btnNotification.setOnClickListener(v -> openNotifications());
-        btnProfile.setOnClickListener(v -> openProfile());
+        if (btnMenu != null) btnMenu.setOnClickListener(v -> openMenu());
+        if (btnNotification != null) btnNotification.setOnClickListener(v -> openNotifications());
+        if (btnProfile != null) btnProfile.setOnClickListener(v -> openProfile());
     }
 
     private void setupDummyStatus() {
+
         int confidence = 82;
-        progressConfidence.setProgress(confidence);
-        tvConfidence.setText(confidence + "%");
+
+        if (progressConfidence != null) {
+            progressConfidence.setProgress(confidence);
+        }
+
+        if (tvConfidence != null) {
+            tvConfidence.setText(confidence + "%");
+        }
     }
 
     private void applyTouchEffect(View view, Class<?> destination) {
+
+        if (view == null) return;
 
         view.setOnTouchListener((v, event) -> {
 
@@ -144,13 +189,9 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    private void openMenu() {
-        // TODO: Navigation Drawer
-    }
+    private void openMenu() {}
 
-    private void openNotifications() {
-        // TODO: Notification screen
-    }
+    private void openNotifications() {}
 
     private void openProfile() {
 

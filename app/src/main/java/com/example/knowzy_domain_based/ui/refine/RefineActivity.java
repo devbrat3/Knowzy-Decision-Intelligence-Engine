@@ -2,12 +2,17 @@ package com.example.knowzy_domain_based.ui.refine;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.knowzy_domain_based.R;
+import com.example.knowzy_domain_based.data.model.BaseDecision;
+import com.example.knowzy_domain_based.ui.processing.ProcessingViewModel;
 import com.example.knowzy_domain_based.ui.result.ResultActivity;
 
 public class RefineActivity extends AppCompatActivity {
@@ -17,6 +22,9 @@ public class RefineActivity extends AppCompatActivity {
 
     private String selectedAnswer = "";
 
+    private ProcessingViewModel viewModel;
+    private BaseDecision decision;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,26 +33,63 @@ public class RefineActivity extends AppCompatActivity {
         optionsContainer = findViewById(R.id.optionsContainer);
         btnSubmit = findViewById(R.id.btnSubmit);
 
+        decision = getIntent().getParcelableExtra("decision");
+
+        if (decision == null) {
+            Toast.makeText(this, "No data available", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        viewModel = new ViewModelProvider(this).get(ProcessingViewModel.class);
+
+        observeViewModel();
+
         loadQuestions();
 
         btnSubmit.setOnClickListener(v -> {
+
             if (selectedAnswer.isEmpty()) return;
 
-            // 🔥 Send updated result (for now static flow)
+            String refinedInput = decision.getInput() + ". Additional detail: " + selectedAnswer;
+
+            viewModel.analyze(refinedInput);
+        });
+    }
+
+    private void observeViewModel() {
+
+        // 🔹 Loading
+        viewModel.isLoading().observe(this, isLoading -> {
+            findViewById(R.id.progressBar)
+                    .setVisibility(isLoading ? View.VISIBLE : View.GONE);
+        });
+
+        // 🔹 Result
+        viewModel.getResult().observe(this, result -> {
+
+            BaseDecision newDecision = new BaseDecision(
+                    decision.getInput(),
+                    result.getSituation(),
+                    result.getMeaning(),
+                    result.getRiskLevel(),
+                    result.getConfidence(),
+                    System.currentTimeMillis()
+            );
+
             Intent intent = new Intent(RefineActivity.this, ResultActivity.class);
-
-            intent.putExtra("situation", "Police demanding money");
-            intent.putExtra("meaning", "Confirmed illegal extortion");
-            intent.putExtra("risk", "HIGH");
-            intent.putExtra("confidence", 0.9);
-
+            intent.putExtra("decision", newDecision);
             startActivity(intent);
+        });
+
+        // 🔹 Error
+        viewModel.getError().observe(this, error -> {
+            Toast.makeText(this, error, Toast.LENGTH_LONG).show();
         });
     }
 
     private void loadQuestions() {
 
-        // 🔹 Example question
         String[] options = {"Yes", "No"};
 
         for (String option : options) {
@@ -52,9 +97,7 @@ public class RefineActivity extends AppCompatActivity {
             Button btn = new Button(this);
             btn.setText(option);
 
-            btn.setOnClickListener(v -> {
-                selectedAnswer = option;
-            });
+            btn.setOnClickListener(v -> selectedAnswer = option);
 
             optionsContainer.addView(btn);
         }

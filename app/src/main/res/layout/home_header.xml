@@ -5,14 +5,17 @@
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
+    <!-- 🔹 MENU -->
     <ImageView
         android:id="@+id/btnMenu"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
         android:padding="6dp"
         android:background="@drawable/bg_glass_card"
-        android:src="@android:drawable/ic_menu_sort_by_size"/>
+        android:src="@android:drawable/ic_menu_sort_by_size"
+        android:tint="#FFFFFF"/>
 
+    <!-- 🔹 TITLE -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -26,30 +29,34 @@
             android:text="Knowzy"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="#0A2540"/>
+            android:textColor="#FFFFFF"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Decision Intelligence Engine"
             android:textSize="11sp"
-            android:textColor="#6B8BBE"/>
+            android:textColor="#B0C4DE"/>
     </LinearLayout>
 
+    <!-- 🔹 NOTIFICATION -->
     <ImageView
         android:id="@+id/btnNotification"
-        android:layout_width="30dp"
-        android:layout_height="30dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_marginEnd="12dp"
         android:padding="5dp"
         android:background="@drawable/bg_glass_card"
-        android:src="@android:drawable/ic_dialog_info"/>
+        android:src="@android:drawable/ic_dialog_info"
+        android:tint="#FFFFFF"/>
 
+    <!-- 🔹 PROFILE -->
     <ImageView
         android:id="@+id/btnProfile"
         android:layout_width="38dp"
         android:layout_height="38dp"
         android:padding="4dp"
         android:background="@drawable/bg_glass_card"
-        android:src="@mipmap/ic_launcher"/>
+        android:src="@mipmap/ic_launcher"
+        android:tint="#FFFFFF"/>
 </LinearLayout>

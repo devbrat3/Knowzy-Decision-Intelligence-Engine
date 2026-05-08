@@ -1,25 +1,20 @@
 package com.example.knowzy_domain_based.ui.result;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.knowzy_domain_based.R;
-import com.example.knowzy_domain_based.data.model.DecisionResponse;
-import com.example.knowzy_domain_based.domain.usecase.AnalyzeUseCase;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
+import com.example.knowzy_domain_based.data.model.BaseDecision;
+import com.example.knowzy_domain_based.ui.refine.RefineActivity;
 
 public class ResultActivity extends AppCompatActivity {
 
     private TextView tvSituation, tvMeaning, tvRisk, tvConfidence, tvError;
-    private ProgressBar progressBar;
+
+    private BaseDecision decision;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,14 +23,26 @@ public class ResultActivity extends AppCompatActivity {
 
         initViews();
 
-        String input = getIntent().getStringExtra("input");
+        decision = getIntent().getParcelableExtra("decision");
 
-        if (input == null || input.trim().isEmpty()) {
-            showError("No input provided");
+        if (decision == null) {
+            showError("No data available");
             return;
         }
 
-        callAnalyzeAPI(input);
+        renderData(
+                decision.getSituation(),
+                decision.getMeaning(),
+                decision.getRisk(),
+                decision.getConfidence()
+        );
+
+        // 🔹 Refine button
+        findViewById(R.id.btnRefine).setOnClickListener(v -> {
+            Intent intent = new Intent(ResultActivity.this, RefineActivity.class);
+            intent.putExtra("decision", decision);
+            startActivity(intent);
+        });
     }
 
     private void initViews() {
@@ -43,83 +50,32 @@ public class ResultActivity extends AppCompatActivity {
         tvMeaning = findViewById(R.id.tvMeaning);
         tvRisk = findViewById(R.id.tvRisk);
         tvConfidence = findViewById(R.id.tvConfidence);
-
         tvError = findViewById(R.id.tvError);
-        progressBar = findViewById(R.id.progressBar);
-    }
-
-    private void callAnalyzeAPI(String input) {
-
-        showLoading();
-
-        AnalyzeUseCase useCase = new AnalyzeUseCase();
-
-        useCase.execute(input).enqueue(new Callback<DecisionResponse>() {
-
-            @Override
-            public void onResponse(Call<DecisionResponse> call, Response<DecisionResponse> response) {
-
-                hideLoading();
-
-                if (response.isSuccessful() && response.body() != null) {
-
-                    DecisionResponse res = response.body();
-
-                    renderData(res);
-
-                } else {
-                    showError("Failed to get response");
-                }
-            }
-
-            @Override
-            public void onFailure(Call<DecisionResponse> call, Throwable t) {
-
-                hideLoading();
-                showError("Network error: " + t.getMessage());
-            }
-        });
-    }
-
-    // 🔥 UI STATES
-
-    private void showLoading() {
-        progressBar.setVisibility(View.VISIBLE);
-        tvError.setVisibility(View.GONE);
-    }
-
-    private void hideLoading() {
-        progressBar.setVisibility(View.GONE);
     }
 
     private void showError(String message) {
-        tvError.setVisibility(View.VISIBLE);
         tvError.setText(message);
-
-        progressBar.setVisibility(View.GONE);
+        tvError.setVisibility(TextView.VISIBLE);
     }
 
-    private void renderData(DecisionResponse res) {
+    private void renderData(String situation, String meaning, String risk, double confidence) {
 
-        tvSituation.setText(safe(res.getSituation()));
-        tvMeaning.setText(safe(res.getMeaning()));
+        tvSituation.setText(safe(situation));
+        tvMeaning.setText(safe(meaning));
 
-        // 🔥 Risk highlight logic
-        String risk = safe(res.getRiskLevel());
-        tvRisk.setText("Risk: " + risk);
+        tvRisk.setText("Risk: " + safe(risk));
 
-        if (risk.equalsIgnoreCase("high")) {
+        if ("high".equalsIgnoreCase(risk)) {
             tvRisk.setTextColor(getResources().getColor(android.R.color.holo_red_dark));
-        } else if (risk.equalsIgnoreCase("medium")) {
+        } else if ("medium".equalsIgnoreCase(risk)) {
             tvRisk.setTextColor(getResources().getColor(android.R.color.holo_orange_dark));
         } else {
             tvRisk.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
         }
 
-        tvConfidence.setText("Confidence: " + res.getConfidence());
+        tvConfidence.setText("Confidence: " + confidence);
     }
 
-    // 🔹 Null safety
     private String safe(String text) {
         return text == null ? "N/A" : text;
     }
