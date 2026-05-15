@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,9 +20,13 @@ public class ProcessingActivity extends AppCompatActivity {
     private ProcessingViewModel viewModel;
 
     private String input;
+    private String mode;
 
     private ProgressBar progressBar;
     private View btnRetry;
+    private TextView tvStatus;
+
+    private boolean hasStarted = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,9 +36,10 @@ public class ProcessingActivity extends AppCompatActivity {
         initViews();
 
         input = getIntent().getStringExtra("input");
+        mode = getIntent().getStringExtra("mode");
 
         if (input == null || input.trim().isEmpty()) {
-            Toast.makeText(this, "Invalid input", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.invalid_input), Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
@@ -42,12 +48,16 @@ public class ProcessingActivity extends AppCompatActivity {
 
         observeViewModel();
 
-        viewModel.analyze(input);
+        if (!hasStarted) {
+            hasStarted = true;
+            viewModel.analyze(input);
+        }
     }
 
     private void initViews() {
         progressBar = findViewById(R.id.progressBar);
         btnRetry = findViewById(R.id.btnRetry);
+        tvStatus = findViewById(R.id.tvStatus);
     }
 
     private void observeViewModel() {
@@ -57,6 +67,10 @@ public class ProcessingActivity extends AppCompatActivity {
 
             if (progressBar != null) {
                 progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+            }
+
+            if (tvStatus != null && isLoading) {
+                tvStatus.setText(getString(R.string.processing_analyzing));
             }
 
             if (btnRetry != null && isLoading) {
@@ -83,6 +97,7 @@ public class ProcessingActivity extends AppCompatActivity {
 
             Intent intent = new Intent(ProcessingActivity.this, ResultActivity.class);
             intent.putExtra("decision", decision);
+            intent.putExtra("mode", mode);
 
             startActivity(intent);
             finish();
@@ -99,14 +114,21 @@ public class ProcessingActivity extends AppCompatActivity {
                 progressBar.setVisibility(View.GONE);
             }
 
+            if (tvStatus != null) {
+                tvStatus.setText(getString(R.string.processing_error));
+            }
+
             if (btnRetry != null) {
                 btnRetry.setVisibility(View.VISIBLE);
             }
         });
 
-        // 🔹 Retry Click
+        // 🔹 Retry
         if (btnRetry != null) {
             btnRetry.setOnClickListener(v -> {
+                if (tvStatus != null) {
+                    tvStatus.setText(getString(R.string.processing_retrying));
+                }
                 viewModel.analyze(input);
             });
         }

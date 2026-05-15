@@ -4,8 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_marginTop="20dp"
-    android:layout_marginBottom="16dp">
+    android:layout_marginBottom="20dp">
 
     <!-- 🔹 HEADER -->
     <LinearLayout
@@ -22,7 +21,7 @@
             android:text="Recent Cases"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
-            android:textStyle="bold"/>
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvViewAll"
@@ -32,7 +31,7 @@
             android:textColor="#818CF8"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:visibility="gone"/>
+            android:visibility="gone" />
     </LinearLayout>
 
     <!-- 🔹 EMPTY STATE -->
@@ -43,7 +42,7 @@
         android:minHeight="120dp"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="20dp"
+        android:padding="16dp"
         android:background="@drawable/bg_glass_card"
         android:elevation="4dp"
         android:visibility="gone">
@@ -57,7 +56,7 @@
             android:textSize="20sp"
             android:background="@drawable/bg_icon_circle"
             android:textColor="#FFFFFF"
-            android:contentDescription="Empty state icon"/>
+            android:contentDescription="Empty state icon" />
 
         <!-- TEXT -->
         <TextView
@@ -67,20 +66,16 @@
             android:text="No recent cases yet"
             android:textColor="#94A3B8"
             android:textSize="13sp"
-            android:layout_marginTop="10dp"/>
+            android:layout_marginTop="8dp" />
     </LinearLayout>
-
-    <!-- 🔹 SPACING -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="10dp"/>
 
     <!-- 🔹 LIST -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvRecent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:overScrollMode="never"
-        android:nestedScrollingEnabled="false"/>
+        android:nestedScrollingEnabled="false" />
 
 </LinearLayout>

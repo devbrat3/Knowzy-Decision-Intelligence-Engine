@@ -1,7 +1,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="24dp">
+    android:layout_marginBottom="20dp">
 
     <!-- 🔥 GLOW BACKGROUND -->
     <View
@@ -15,17 +15,17 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="@drawable/bg_hero_gradient"
-        android:padding="24dp"
+        android:padding="16dp"
         android:elevation="12dp">
 
-        <!-- 🔹 TOP ROW (TEXT + VISUAL) -->
+        <!-- 🔹 TOP ROW -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical">
 
-            <!-- LEFT TEXT BLOCK -->
+            <!-- LEFT TEXT -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -46,11 +46,11 @@
                     android:text="Get structured, safe decisions instantly"
                     android:textColor="#E3F2FD"
                     android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
+                    android:layout_marginTop="8dp"/>
 
             </LinearLayout>
 
-            <!-- RIGHT VISUAL -->
+            <!-- RIGHT ICON -->
             <TextView
                 android:layout_width="56dp"
                 android:layout_height="56dp"
@@ -70,7 +70,7 @@
             android:text="Start Analysis"
             android:textStyle="bold"
             android:textAllCaps="false"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_button_white"
             android:textColor="#0A2540"/>
 

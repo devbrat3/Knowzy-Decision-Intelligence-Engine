@@ -7,4 +7,39 @@
     <string name="notifications">Notifications</string>
     <string name="profile">Profile</string>
 
+    <string name="back_arrow">←</string>
+    <string name="help">?</string>
+    <string name="describe_situation">Describe Situation</string>
+    <string name="choose_input">Choose Input Method</string>
+
+    <string name="invalid_input">Invalid input</string>
+
+    <string name="processing_analyzing">Analyzing your situation…</string>
+    <string name="processing_error">Something went wrong</string>
+    <string name="processing_retrying">Retrying…</string>
+
+    <string name="icon_voice">🎤</string>
+    <string name="voice_input">Voice Input</string>
+    <string name="voice_desc">Speak your situation</string>
+
+    <string name="icon_text">⌨️</string>
+    <string name="text_input">Text Input</string>
+    <string name="text_desc">Type your situation</string>
+
+    <string name="describe_label">Describe Your Situation</string>
+    <string name="input_hint">Explain your situation clearly…</string>
+
+    <string name="icon_brain">🧠</string>
+
+    <string name="processing_subtext">Please wait while we process your input</string>
+
+    <string name="step1_done">✔ Understanding input</string>
+    <string name="step2">⏳ Checking laws</string>
+    <string name="step3">⏳ Finding similar cases</string>
+    <string name="step4">⏳ Generating result</string>
+
+    <string name="retry">Retry</string>
+
+    <string name="analyze">Analyze Situation</string>
+
 </resources>

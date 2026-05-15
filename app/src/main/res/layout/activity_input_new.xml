@@ -3,7 +3,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_main_gradient"
+    android:background="@drawable/bg_dark_gradient"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,148 +12,170 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- 🔹 HEADER -->
+        <!-- HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
+            android:baselineAligned="false"
+            android:layout_marginBottom="20dp"
+            android:gravity="center_vertical">
 
             <TextView
-                android:text="←"
-                android:textSize="20sp"
+                android:id="@+id/btnBack"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:gravity="center"
+                android:text="@string/back_arrow"
                 android:textColor="#FFFFFF"
-                android:padding="8dp"/>
+                android:background="@drawable/bg_glass_card"/>
 
             <TextView
                 android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Input Situation"
+                android:text="@string/describe_situation"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:gravity="center"/>
 
             <TextView
-                android:text="?"
-                android:textSize="18sp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:gravity="center"
+                android:text="@string/help"
                 android:textColor="#FFFFFF"
-                android:padding="8dp"/>
+                android:background="@drawable/bg_glass_card"/>
         </LinearLayout>
 
-        <!-- 🔹 INPUT METHOD -->
+        <!-- INPUT MODE TITLE -->
         <TextView
-            android:text="How would you like to input?"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/choose_input"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:layout_marginBottom="12dp"/>
 
+        <!-- INPUT MODE ROW -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
 
             <!-- VOICE -->
             <LinearLayout
                 android:id="@+id/btnVoice"
                 android:layout_width="0dp"
-                android:layout_height="120dp"
+                android:layout_height="130dp"
                 android:layout_weight="1"
                 android:orientation="vertical"
-                android:gravity="center"
+                android:padding="16dp"
                 android:background="@drawable/bg_glass_card"
+                android:gravity="center"
                 android:clickable="true"
-                android:padding="16dp">
+                android:focusable="true"
+                android:elevation="6dp">
 
                 <TextView
-                    android:text="🎤"
-                    android:textSize="28sp"/>
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:gravity="center"
+                    android:text="@string/icon_voice"
+                    android:background="@drawable/bg_icon_circle"
+                    android:textColor="#FFFFFF"/>
 
                 <TextView
-                    android:text="Voice Input"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voice_input"
                     android:textColor="#FFFFFF"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:layout_marginTop="8dp"/>
 
                 <TextView
-                    android:text="Speak your situation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voice_desc"
                     android:textColor="#94A3B8"
-                    android:textSize="12sp"/>
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
 
             <!-- TEXT -->
             <LinearLayout
                 android:id="@+id/btnText"
                 android:layout_width="0dp"
-                android:layout_height="120dp"
+                android:layout_height="130dp"
                 android:layout_weight="1"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="12dp"
                 android:orientation="vertical"
-                android:gravity="center"
+                android:padding="16dp"
                 android:background="@drawable/bg_glass_card"
+                android:gravity="center"
                 android:clickable="true"
-                android:padding="16dp">
+                android:focusable="true"
+                android:elevation="6dp">
 
                 <TextView
-                    android:text="⌨️"
-                    android:textSize="28sp"/>
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:gravity="center"
+                    android:text="@string/icon_text"
+                    android:background="@drawable/bg_icon_circle"
+                    android:textColor="#FFFFFF"/>
 
                 <TextView
-                    android:text="Text Input"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/text_input"
                     android:textColor="#FFFFFF"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    android:layout_marginTop="8dp"/>
 
                 <TextView
-                    android:text="Type your situation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/text_desc"
                     android:textColor="#94A3B8"
-                    android:textSize="12sp"/>
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
 
         </LinearLayout>
 
-        <!-- 🔹 TEXT INPUT -->
+        <!-- INPUT FIELD -->
         <TextView
-            android:text="Describe Your Situation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/describe_label"
             android:textColor="#FFFFFF"
-            android:layout_marginTop="18dp"/>
+            android:layout_marginTop="20dp"/>
 
         <EditText
             android:id="@+id/etInput"
             android:layout_width="match_parent"
-            android:layout_height="140dp"
+            android:layout_height="160dp"
             android:background="@drawable/bg_glass_card"
-            android:hint="Type here..."
+            android:hint="@string/input_hint"
             android:textColor="#FFFFFF"
             android:textColorHint="#94A3B8"
-            android:padding="12dp"
+            android:padding="16dp"
             android:gravity="top"
-            android:layout_marginTop="8dp"/>
+            android:layout_marginTop="8dp"
+            android:inputType="textMultiLine"
+            android:autofillHints=""/>
 
-        <!-- 🔹 SUGGESTIONS -->
-        <TextView
-            android:text="Smart Suggestions"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="18dp"/>
-
-        <TextView
-            android:text="✨ I need help with a workplace issue"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/bg_glass_card"
-            android:padding="10dp"
-            android:layout_marginTop="8dp"/>
-
-        <TextView
-            android:text="✨ I want to know my legal rights"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/bg_glass_card"
-            android:padding="10dp"
-            android:layout_marginTop="6dp"/>
-
-        <!-- 🔹 CONTINUE -->
+        <!-- CTA -->
         <Button
             android:id="@+id/btnContinue"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:text="Continue"
+            android:layout_height="56dp"
+            android:text="@string/analyze"
+            android:textStyle="bold"
+            android:textAllCaps="false"
             android:layout_marginTop="24dp"
             android:background="@drawable/bg_button_white"
             android:textColor="#0A2540"/>
