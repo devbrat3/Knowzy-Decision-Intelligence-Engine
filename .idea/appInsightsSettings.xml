@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.example.knowzy_domain_based" />
-                  <option name="mobileSdkAppId" value="1:647744796859:android:6c877ee260ade58a82519e" />
-                  <option name="projectId" value="knowzyapp-5aefc" />
-                  <option name="projectNumber" value="647744796859" />
+                  <option name="mobileSdkAppId" value="1:683679689519:android:1726eb6368c89d60cb8fda" />
+                  <option name="projectId" value="knowzy-99e39" />
+                  <option name="projectNumber" value="683679689519" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- 🌐 Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -18,12 +17,11 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.Knowzy_domain_based">
 
-        <!-- 🔥 SPLASH (ENTRY POINT) -->
+        <!-- 🔥 SPLASH -->
         <activity
             android:name=".ui.splash.SplashActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"
             android:windowSoftInputMode="stateHidden"
             android:theme="@style/Theme.Knowzy.Splash">
 
@@ -35,31 +33,17 @@
         </activity>
 
         <!-- 🔐 AUTH -->
-        <activity
-            android:name=".ui.auth.LoginActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name=".ui.auth.SignupActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.auth.LoginActivity" />
+        <activity android:name=".ui.auth.SignupActivity" />
 
         <!-- 🏠 HOME -->
-        <activity
-            android:name=".ui.home.HomeActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
+        <activity android:name=".ui.home.HomeActivity" />
 
-        <!-- ❌ REMOVE THIS if not used -->
-        <!--
-        <activity
-            android:name=".home.DashboardActivity"
-            android:exported="false"
-            tools:ignore="MissingClass" />
-        -->
+        <!-- 🔥 CORE FLOW -->
+        <activity android:name=".ui.input.InputActivity" />
+        <activity android:name=".ui.processing.ProcessingActivity" />
+        <activity android:name=".ui.result.ResultActivity" />
+        <activity android:name=".ui.refine.RefineActivity" />
 
     </application>
 

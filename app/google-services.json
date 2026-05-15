@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "647744796859",
-    "project_id": "knowzyapp-5aefc",
-    "storage_bucket": "knowzyapp-5aefc.firebasestorage.app"
+    "project_number": "683679689519",
+    "project_id": "knowzy-99e39",
+    "storage_bucket": "knowzy-99e39.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:647744796859:android:6c877ee260ade58a82519e",
+        "mobilesdk_app_id": "1:683679689519:android:1726eb6368c89d60cb8fda",
         "android_client_info": {
           "package_name": "com.example.knowzy_domain_based"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAI9vV71zfOltGa6K2nQ6NSQH0HjvTfMy0"
+          "current_key": "AIzaSyDz8oZrdqvPJxxyeoZn71qifxKSGLn6uiM"
         }
       ],
       "services": {

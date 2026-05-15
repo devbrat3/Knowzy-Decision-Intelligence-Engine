@@ -15,7 +15,7 @@ import com.example.knowzy_domain_based.ui.refine.RefineActivity;
 public class ResultActivity extends AppCompatActivity {
 
     private TextView tvSituation, tvMeaning, tvRisk, tvConfidence, tvError;
-    private ProgressBar progressBar;
+    private ProgressBar progressBar, progressConfidence;
     private View btnRefine;
 
     private BaseDecision decision;
@@ -32,7 +32,7 @@ public class ResultActivity extends AppCompatActivity {
 
         if (decision == null) {
             showLoading(false);
-            showError("No data available");
+            showError(getString(R.string.error_no_data));
             return;
         }
 
@@ -57,6 +57,8 @@ public class ResultActivity extends AppCompatActivity {
         tvError = findViewById(R.id.tvError);
 
         progressBar = findViewById(R.id.progressBar);
+        progressConfidence = findViewById(R.id.progressConfidence);
+
         btnRefine = findViewById(R.id.btnRefine);
     }
 
@@ -81,6 +83,7 @@ public class ResultActivity extends AppCompatActivity {
         if (tvMeaning != null) tvMeaning.setVisibility(View.GONE);
         if (tvRisk != null) tvRisk.setVisibility(View.GONE);
         if (tvConfidence != null) tvConfidence.setVisibility(View.GONE);
+        if (progressConfidence != null) progressConfidence.setVisibility(View.GONE);
     }
 
     // 🔥 MAIN UI BINDING
@@ -88,23 +91,30 @@ public class ResultActivity extends AppCompatActivity {
 
         String situation = safe(decision.getSituation());
         String meaning = safe(decision.getMeaning());
-        String risk = safe(decision.getRisk());
+        String risk = safe(decision.getRiskLevel()); // ✅ FIXED
         double confidence = decision.getConfidence();
 
         // 🔹 TEXT
         if (tvSituation != null) tvSituation.setText(situation);
         if (tvMeaning != null) tvMeaning.setText(meaning);
 
-        // 🔹 RISK (PROMINENT)
+        // 🔹 RISK
         if (tvRisk != null) {
             tvRisk.setText(risk.toUpperCase());
             applyRiskStyle(tvRisk, risk);
         }
 
         // 🔹 CONFIDENCE
+        int percent = (int) (confidence * 100);
+
         if (tvConfidence != null) {
-            int percent = (int) (confidence * 100);
-            tvConfidence.setText("Confidence • " + percent + "%");
+            tvConfidence.setText(
+                    getString(R.string.confidence_format, percent)
+            );
+        }
+
+        if (progressConfidence != null) {
+            progressConfidence.setProgress(percent);
         }
     }
 
@@ -122,12 +132,12 @@ public class ResultActivity extends AppCompatActivity {
 
             case "medium":
                 view.setBackgroundResource(R.drawable.bg_button_white);
-                view.setTextColor(0xFFB45309); // orange
+                view.setTextColor(0xFFB45309);
                 break;
 
             case "low":
                 view.setBackgroundResource(R.drawable.bg_button_white);
-                view.setTextColor(0xFF15803D); // green
+                view.setTextColor(0xFF15803D);
                 break;
 
             default:
@@ -136,10 +146,12 @@ public class ResultActivity extends AppCompatActivity {
                 break;
         }
 
-        view.setPadding(16, 8, 16, 8);
+        view.setPadding(20, 10, 20, 10);
     }
 
     private String safe(String text) {
-        return (text == null || text.trim().isEmpty()) ? "N/A" : text;
+        return (text == null || text.trim().isEmpty())
+                ? getString(R.string.not_available)
+                : text;
     }
 }

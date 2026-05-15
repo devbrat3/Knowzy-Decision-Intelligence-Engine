@@ -3,6 +3,9 @@ package com.example.knowzy_domain_based.data.model;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.annotation.Keep;
+
+@Keep
 public class BaseDecision implements Parcelable {
 
     private String input;
@@ -12,11 +15,13 @@ public class BaseDecision implements Parcelable {
     private double confidence;
     private long timestamp;
 
+    // 🔥 Required for Firestore (DO NOT REMOVE)
+    @Keep
     public BaseDecision() {
-        // Required for Firestore
     }
 
-    public BaseDecision(String input, String situation, String meaning, String risk, double confidence, long timestamp) {
+    public BaseDecision(String input, String situation, String meaning,
+                        String risk, double confidence, long timestamp) {
         this.input = input;
         this.situation = situation;
         this.meaning = meaning;
@@ -25,6 +30,7 @@ public class BaseDecision implements Parcelable {
         this.timestamp = timestamp;
     }
 
+    // 🔹 Parcelable constructor
     protected BaseDecision(Parcel in) {
         input = in.readString();
         situation = in.readString();
@@ -34,7 +40,8 @@ public class BaseDecision implements Parcelable {
         timestamp = in.readLong();
     }
 
-    public static final Creator<BaseDecision> CREATOR = new Creator<BaseDecision>() {
+    // 🔥 MODERN DIAMOND OPERATOR (FIXED WARNING)
+    public static final Creator<BaseDecision> CREATOR = new Creator<>() {
         @Override
         public BaseDecision createFromParcel(Parcel in) {
             return new BaseDecision(in);
@@ -46,15 +53,41 @@ public class BaseDecision implements Parcelable {
         }
     };
 
-    public String getInput() { return input; }
-    public String getSituation() { return situation; }
-    public String getMeaning() { return meaning; }
-    public String getRisk() { return risk; }
-    public double getConfidence() { return confidence; }
-    public long getTimestamp() { return timestamp; }
+    // 🔹 Getters
+    public String getInput() {
+        return input;
+    }
 
+    public String getSituation() {
+        return situation;
+    }
+
+    public String getMeaning() {
+        return meaning;
+    }
+
+    public String getRisk() {
+        return risk;
+    }
+
+    // 🔥 COMPATIBILITY METHOD (VERY IMPORTANT)
+    public String getRiskLevel() {
+        return risk;
+    }
+
+    public double getConfidence() {
+        return confidence;
+    }
+
+    public long getTimestamp() {
+        return timestamp;
+    }
+
+    // 🔹 Parcelable methods
     @Override
-    public int describeContents() { return 0; }
+    public int describeContents() {
+        return 0;
+    }
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
